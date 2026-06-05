@@ -43,7 +43,7 @@ class TemplateVariable:
             try:
                 re.compile(self.pattern)
             except re.error as e:
-                raise ValueError(f"Invalid pattern for {self.name}: {e}")
+                raise ValueError(f"Invalid pattern for {self.name}: {e}") from e
 
 
 @dataclass

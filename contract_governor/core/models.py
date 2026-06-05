@@ -562,7 +562,7 @@ class ExposedContractRecord:
         try:
             return self.proxy_prefix.format(**url_params)
         except KeyError as e:
-            raise ValueError(f"Missing required parameter for proxy URL: {e}")
+            raise ValueError(f"Missing required parameter for proxy URL: {e}") from e
 
 
 @dataclass

@@ -86,3 +86,4 @@ jobs:
         with:
           password: ${{ secrets.PYPI_API_TOKEN }}
           attestations: false
+          skip-existing: true

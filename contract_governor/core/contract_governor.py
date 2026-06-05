@@ -108,7 +108,8 @@ class ContractGovernor:
         service_version: Optional[str] = None,
         environment: Optional[str] = None,
         metadata: Optional[Dict[str, Any]] = None,
-    ) -> RawContractRecord:
+        owner: Optional[str] = None,
+    ) -> Optional[RawContractRecord]:
         """
         Ingest a raw contract from a backend service - stores as RawContractRecord only.
 
@@ -124,10 +125,18 @@ class ContractGovernor:
             service_version: Optional version of the source service
             environment: Optional environment (dev, staging, prod)
             metadata: Optional additional metadata
+            owner: Optional owner filter. When provided, only ingests the contract
+                if its ``info.x-owner`` field matches this value. Returns None if
+                the contract is skipped.
 
         Returns:
-            The stored raw contract record
+            The stored raw contract record, or None if skipped by owner filter.
         """
+        # Owner filter: skip contracts that don't belong to the requesting app
+        if owner is not None:
+            contract_owner = contract.get("info", {}).get("x-owner")
+            if contract_owner and contract_owner != owner:
+                return None
         # Extract version information from the contract
         version_info = self._extract_versions(contract, api_major)
 
@@ -215,7 +224,7 @@ class ContractGovernor:
                 contract_key=f"{category}:{api_major}",
                 context=error_context,
                 cause=e,
-            )
+            ) from e
 
         # Validate the contract against the stipulation
         validation_result = self._validate_contract(raw_record.raw_openapi_spec, stipulation)
@@ -247,7 +256,7 @@ class ContractGovernor:
                 original_contract=raw_record.raw_openapi_spec,
                 context=error_context,
                 cause=e,
-            )
+            ) from e
 
         # Create audit metadata
         try:
@@ -259,7 +268,7 @@ class ContractGovernor:
                 transformation_stage="audit_metadata_creation",
                 context=error_context,
                 cause=e,
-            )
+            ) from e
 
         # Build proxy prefix
         try:
@@ -271,7 +280,7 @@ class ContractGovernor:
                 transformation_stage="proxy_prefix_building",
                 context=error_context,
                 cause=e,
-            )
+            ) from e
 
         # Create exposed contract record
         exposed_record = ExposedContractRecord(

@@ -5,7 +5,30 @@ All notable changes to Contract Governor will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.0.1] - 2026-06-14
+## [2.2.0] - 2026-06-05
+
+### 🔧 Changed
+
+- **CI Publishing**: Switched the GitHub Actions publish job from OIDC trusted publishing to token-based authentication (`PYPI_API_TOKEN` secret) with `attestations: false`. Added `skip-existing: true` so re-runs and re-tags don't fail when a version already exists on PyPI.
+- **CI Dependencies**: Test job now installs the `[all]` extras so optional integrations (e.g. FastAPI) are importable during test collection.
+- **Code Formatting**: Applied `black` formatting across the codebase to satisfy the formatting check.
+
+### 🐛 Bug Fixes
+
+- Resolved `mypy` `no-any-return` errors in `fastapi_error_handlers.py` and `fastapi_extension.py`, and an `arg-type` mismatch in `openapi_validator.py` (Python 3.11 `openapi-core` stubs).
+- `pip-audit` now ignores `PYSEC-2022-42969` (a known vulnerability in the transitive dev-only `py` package).
+
+### 📚 Documentation
+
+- **Version Alignment**: The user guide Sphinx config (`docs/sphinx-user/conf.py`) now reads the version dynamically from `contract_governor.__version__` instead of a hardcoded, stale value — keeping both documentation sets in sync with the package version.
+- Corrected the `2.0.1` changelog entry date (was a future/out-of-order date) and updated its CI description to reflect token-based publishing.
+
+## [2.1.0] - 2026-05-26
+
+### Added
+- `owner` parameter on `ingest_backend_contract()` — optional filter that checks `info.x-owner` in the OpenAPI contract. When provided, contracts whose `x-owner` doesn't match are skipped (returns `None`). Enables multi-app environments where a shared contract store contains contracts for multiple apps.
+
+## [2.0.1] - 2026-05-13
 
 ### 🚀 PyPI Readiness
 
@@ -13,7 +36,7 @@ Prepares `contract-governor` for extraction from the `aws-sso-admin` monorepo in
 
 ### ✨ Features
 
-- **CI/CD Automation**: Added GitHub Actions workflow with matrix testing (Python 3.11, 3.12), linting, type checking, security scanning, build verification, and PyPI trusted publishing via OIDC
+- **CI/CD Automation**: Added GitHub Actions workflow with matrix testing (Python 3.11, 3.12), linting, type checking, security scanning, build verification, and automated PyPI publishing on version tags
 - **Security Scanning**: Integrated `pip-audit` for dependency vulnerability scanning on every PR
 - **Docstring Coverage**: Integrated `interrogate` with ≥95% threshold enforcement on public APIs
 

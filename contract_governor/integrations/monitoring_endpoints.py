@@ -11,8 +11,10 @@ from typing import Any, Optional
 try:
     from fastapi import FastAPI, HTTPException, Query
     from fastapi.responses import JSONResponse
-except ImportError:
-    raise ImportError("FastAPI is required for this module. " "Install with: pip install contract-governor[server]")
+except ImportError as e:
+    raise ImportError(
+        "FastAPI is required for this module. " "Install with: pip install contract-governor[server]"
+    ) from e
 
 from ..core.monitoring import get_global_audit_logger, get_global_metrics_collector, get_global_performance_monitor
 

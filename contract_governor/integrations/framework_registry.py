@@ -122,8 +122,8 @@ class FastAPIAdapter(FrameworkAdapter):
         # Import FastAPI here to avoid hard dependency
         try:
             from fastapi import FastAPI
-        except ImportError:
-            raise ImportError("FastAPI is required for FastAPIAdapter. Install with: pip install fastapi")
+        except ImportError as e:
+            raise ImportError("FastAPI is required for FastAPIAdapter. Install with: pip install fastapi") from e
 
         app = kwargs.get("app") or FastAPI(
             title=kwargs.get("title", "API Contract Catalog"),
@@ -198,8 +198,8 @@ class FlaskAdapter(FrameworkAdapter):
 
         try:
             from flask import Flask
-        except ImportError:
-            raise ImportError("Flask is required for FlaskAdapter. Install with: pip install flask")
+        except ImportError as e:
+            raise ImportError("Flask is required for FlaskAdapter. Install with: pip install flask") from e
 
         app = kwargs.get("app") or Flask(kwargs.get("app_name", "catalog_app"))
 
@@ -264,8 +264,8 @@ class DjangoAdapter(FrameworkAdapter):
 
         try:
             import django
-        except ImportError:
-            raise ImportError("Django is required for DjangoAdapter. Install with: pip install django")
+        except ImportError as e:
+            raise ImportError("Django is required for DjangoAdapter. Install with: pip install django") from e
 
         return DjangoCatalogServer(
             catalog_provider=catalog_provider,

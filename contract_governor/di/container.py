@@ -194,8 +194,8 @@ class DIContainer:
             if param.annotation != inspect.Parameter.empty:
                 try:
                     kwargs[param_name] = self.resolve(param.annotation)
-                except ValueError:
+                except ValueError as e:
                     if param.default == inspect.Parameter.empty:
-                        raise ValueError(f"Cannot resolve dependency {param.annotation} for {cls}")
+                        raise ValueError(f"Cannot resolve dependency {param.annotation} for {cls}") from e
 
         return cls(**kwargs)

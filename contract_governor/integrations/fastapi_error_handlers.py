@@ -14,8 +14,10 @@ try:
     from fastapi import HTTPException, Request
     from fastapi.exception_handlers import http_exception_handler
     from fastapi.responses import JSONResponse
-except ImportError:
-    raise ImportError("FastAPI is required for this module. " "Install with: pip install contract-governor[server]")
+except ImportError as e:
+    raise ImportError(
+        "FastAPI is required for this module. " "Install with: pip install contract-governor[server]"
+    ) from e
 
 from ..core.errors import (
     AuthenticationError,

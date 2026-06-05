@@ -323,8 +323,8 @@ class S3ConfigSource(ConfigurationSource):
                 import boto3
 
                 self._s3_client = boto3.client("s3", region_name=self.region)
-            except ImportError:
-                raise ImportError("boto3 is required for S3ConfigSource. Install with: pip install boto3")
+            except ImportError as e:
+                raise ImportError("boto3 is required for S3ConfigSource. Install with: pip install boto3") from e
         return self._s3_client
 
     def load_stipulations(self) -> Dict[str, StipulationConfig]:
@@ -603,8 +603,8 @@ class DynamoDBConfigSource(ConfigurationSource):
                 import boto3
 
                 self._dynamodb = boto3.resource("dynamodb", region_name=self.region)
-            except ImportError:
-                raise ImportError("boto3 is required for DynamoDBConfigSource. Install with: pip install boto3")
+            except ImportError as e:
+                raise ImportError("boto3 is required for DynamoDBConfigSource. Install with: pip install boto3") from e
         return self._dynamodb
 
     @property

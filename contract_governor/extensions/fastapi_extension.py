@@ -18,8 +18,10 @@ try:
     from fastapi.responses import JSONResponse
     from fastapi.routing import APIRoute
     from starlette.routing import Route as StarletteRoute
-except ImportError:
-    raise ImportError("FastAPI is required for this module. " "Install with: pip install contract-governor[server]")
+except ImportError as e:
+    raise ImportError(
+        "FastAPI is required for this module. " "Install with: pip install contract-governor[server]"
+    ) from e
 
 from ..core.contract_governor import ContractGovernor
 from ..core.models import StipulationConfig

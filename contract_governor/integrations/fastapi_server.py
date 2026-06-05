@@ -17,8 +17,10 @@ from typing import Any, Callable, Dict, List, Optional, cast
 try:
     from fastapi import FastAPI, HTTPException, Query, Request
     from fastapi.responses import HTMLResponse, JSONResponse
-except ImportError:
-    raise ImportError("FastAPI is required for this module. " "Install with: pip install contract-governor[server]")
+except ImportError as e:
+    raise ImportError(
+        "FastAPI is required for this module. " "Install with: pip install contract-governor[server]"
+    ) from e
 
 from ..core.contract_governor import ContractGovernor
 from ..core.errors import (
