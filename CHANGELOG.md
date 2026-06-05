@@ -5,6 +5,12 @@ All notable changes to Contract Governor will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.1] - 2026-06-05
+
+### 📚 Documentation
+
+- **README / PyPI Description**: Removed the hardcoded version from the README title (which displayed a stale `v2.0.1` on the PyPI project page) and added PyPI version, Python versions, and license badges that update automatically. The PyPI description now stays in sync with each release.
+
 ## [2.2.0] - 2026-06-05
 
 ### 🔧 Changed

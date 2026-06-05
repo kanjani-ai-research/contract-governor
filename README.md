@@ -1,4 +1,8 @@
-# Contract Governor v2.0.1
+# Contract Governor
+
+[![PyPI version](https://img.shields.io/pypi/v/contract-governor.svg)](https://pypi.org/project/contract-governor/)
+[![Python versions](https://img.shields.io/pypi/pyversions/contract-governor.svg)](https://pypi.org/project/contract-governor/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 A governance framework for OpenAPI contracts that enforces security policies, tenant isolation, and audit compliance through validation, transformation, and controlled exposure.
 
