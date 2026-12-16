@@ -78,7 +78,7 @@ exclude = [
     ".hypothesis/",
     ".coverage",
     "dist/",
-    "config/",
+    "/config/",   # the repo-root config/ only; unanchored "config/" also dropped contract_governor/config (2.3.0, 2.3.1)
 ]
 
 [tool.pytest.ini_options]

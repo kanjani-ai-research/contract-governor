@@ -5,6 +5,17 @@ All notable changes to Contract Governor will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.2] - 2026-12-16
+
+### 🐛 Fixed
+
+- **The real cause of the missing `contract_governor/config` package.** `[tool.hatch.build.targets.sdist] exclude` listed
+  `"config/"`, a gitignore-style pattern that matches a `config/` directory at any depth, so the sdist dropped
+  `contract_governor/config`. A wheel built straight from the source tree is complete, but `python -m build` (CI) and
+  `uv build` build the wheel from the sdist, so 2.3.0 and 2.3.1 both shipped without it. The pattern is now
+  `"/config/"` (the repo-root folder only). 2.3.1's description below was wrong about the cause.
+- `tests/test_import_smoke.py`: a test that no sdist exclude pattern names a package directory without a leading `/`.
+
 ## [2.3.1] - 2026-12-15
 
 ### 🐛 Fixed
