@@ -5,6 +5,17 @@ All notable changes to Contract Governor will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.1] - 2026-12-15
+
+### 🐛 Fixed
+
+- **The published 2.3.0 wheel was missing the `contract_governor/config` package** (59 files instead of 68), so
+  `from contract_governor import ContractGovernor` failed with `No module named 'contract_governor.config'`. Every
+  consumer that imports it treated the governor as absent and rejected all contracts (fail-closed): ai-identity's Merlin
+  showed "0 domains validated" on 2026-12-15 although its 8 ingredient files were published. The source at `8b21f11`
+  builds a complete wheel; 2.3.1 is that build, republished. No code change.
+- `tests/test_import_smoke.py`: the top-level import and `contract_governor.config` must load.
+
 ## [2.3.0] - 2026-06-05
 
 ### ✨ Added
