@@ -30,6 +30,8 @@ pip install -e ".[dev]"
 
 ## How to Contribute
 
+> Building the Sphinx docs needs Python 3.13 or later; the docs tools are not installed on older versions.
+
 1. Fork the repository
 2. Create a feature branch from `main`
 3. Make your changes

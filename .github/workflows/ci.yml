@@ -61,12 +61,8 @@ jobs:
     needs: test
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
-    environment:
-      name: pypi
-      url: https://pypi.org/project/contract-governor/
     permissions:
       contents: read
-      id-token: write  # PyPI Trusted Publishing
 
     steps:
       - name: Checkout repository
@@ -88,4 +84,6 @@ jobs:
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
+          password: ${{ secrets.PYPI_API_TOKEN }}
+          attestations: false
           skip-existing: true

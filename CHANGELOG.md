@@ -11,8 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **New home**: the project now lives at `github.com/kanjani-ai-research/contract-governor`. The PyPI project links and
   the links in `SECURITY.md`, `CONTRIBUTING.md` and `docs/USAGE.md` point there. No code change.
-- **Publishing**: releases use PyPI Trusted Publishing from the `pypi` environment instead of a stored API token, and
-  now carry attestations.
+- **Development extras**: the docs tools (`sphinx-rtd-theme`, `myst-parser`) install only on Python 3.13+, where a
+  `docutils` without CVE-2026-144963 and CVE-2026-144966 is available. Runtime dependencies are unchanged.
 
 ## [2.3.2] - 2026-12-16
 
