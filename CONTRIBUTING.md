@@ -17,7 +17,7 @@ The CLA ensures that:
 
 ```bash
 # Clone the repository
-git clone https://github.com/evanerwee/contract-governor.git
+git clone https://github.com/kanjani-ai-research/contract-governor.git
 cd contract-governor
 
 # Create and activate a virtual environment
@@ -29,6 +29,8 @@ pip install -e ".[dev]"
 ```
 
 ## How to Contribute
+
+> Building the Sphinx docs needs Python 3.13 or later; the docs tools are not installed on older versions.
 
 1. Fork the repository
 2. Create a feature branch from `main`

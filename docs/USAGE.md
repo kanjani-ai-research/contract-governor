@@ -44,7 +44,7 @@ pip install contract-governor[all]
 
 ```bash
 # Clone and install in editable mode with all dev dependencies
-git clone https://github.com/evanerwee/contract-governor.git
+git clone https://github.com/kanjani-ai-research/contract-governor.git
 cd contract-governor
 pip install -e ".[all]"
 ```

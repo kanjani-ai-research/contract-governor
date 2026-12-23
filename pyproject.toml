@@ -49,18 +49,19 @@ dev = [
     "mypy>=1.5.0",
     "pip-audit>=2.6.0",
     "interrogate>=1.5.0",
-    "sphinx-rtd-theme>=2.0.0",
-    "myst-parser>=2.0.0",
+    # Docs tools need docutils >= 0.23.1 (CVE-2026-144963, CVE-2026-144966); Sphinx allows it only on Python 3.13+.
+    "sphinx-rtd-theme>=2.0.0; python_version >= '3.13'",
+    "myst-parser>=2.0.0; python_version >= '3.13'",
     "twine>=5.0.0",
     "build>=1.0.0",
 ]
 all = ["contract-governor[server,validation,aws,dev]"]
 
 [project.urls]
-Homepage = "https://github.com/evanerwee/contract-governor"
-Repository = "https://github.com/evanerwee/contract-governor"
-Documentation = "https://github.com/evanerwee/contract-governor/blob/main/README.md"
-Issues = "https://github.com/evanerwee/contract-governor/issues"
+Homepage = "https://github.com/kanjani-ai-research/contract-governor"
+Repository = "https://github.com/kanjani-ai-research/contract-governor"
+Documentation = "https://github.com/kanjani-ai-research/contract-governor/blob/main/README.md"
+Issues = "https://github.com/kanjani-ai-research/contract-governor/issues"
 
 
 [tool.hatch.version]
