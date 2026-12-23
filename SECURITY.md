@@ -15,7 +15,7 @@ If you discover a security vulnerability in `contract-governor`, please report i
 
 ### Preferred: GitHub Security Advisories
 
-The preferred method is to use [GitHub Security Advisories](https://github.com/evanerwee/contract-governor/security/advisories/new). This allows private discussion and coordinated disclosure.
+The preferred method is to use [GitHub Security Advisories](https://github.com/kanjani-ai-research/contract-governor/security/advisories/new). This allows private discussion and coordinated disclosure.
 
 ### Fallback: Email
 

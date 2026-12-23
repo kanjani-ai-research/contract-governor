@@ -15,8 +15,12 @@ def test_sdist_excludes_do_not_drop_a_package_directory():
     from pathlib import Path
 
     root = Path(__file__).resolve().parents[1]
-    excludes = tomllib.loads((root / "pyproject.toml").read_text())["tool"]["hatch"]["build"]["targets"]["sdist"]["exclude"]
+    excludes = tomllib.loads((root / "pyproject.toml").read_text())["tool"]["hatch"]["build"]["targets"]["sdist"][
+        "exclude"
+    ]
     packages = {p.name for p in (root / "contract_governor").iterdir() if p.is_dir() and (p / "__init__.py").exists()}
     for pattern in excludes:
         name = pattern.strip("/")
-        assert pattern.startswith("/") or name not in packages, f"sdist exclude {pattern!r} also drops contract_governor/{name}"
+        assert (
+            pattern.startswith("/") or name not in packages
+        ), f"sdist exclude {pattern!r} also drops contract_governor/{name}"

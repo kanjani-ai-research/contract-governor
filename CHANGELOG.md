@@ -5,6 +5,15 @@ All notable changes to Contract Governor will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.3] - 2026-12-23
+
+### 🔧 Changed
+
+- **New home**: the project now lives at `github.com/kanjani-ai-research/contract-governor`. The PyPI project links and
+  the links in `SECURITY.md`, `CONTRIBUTING.md` and `docs/USAGE.md` point there. No code change.
+- **Publishing**: releases use PyPI Trusted Publishing from the `pypi` environment instead of a stored API token, and
+  now carry attestations.
+
 ## [2.3.2] - 2026-12-16
 
 ### 🐛 Fixed

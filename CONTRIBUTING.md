@@ -17,7 +17,7 @@ The CLA ensures that:
 
 ```bash
 # Clone the repository
-git clone https://github.com/evanerwee/contract-governor.git
+git clone https://github.com/kanjani-ai-research/contract-governor.git
 cd contract-governor
 
 # Create and activate a virtual environment
